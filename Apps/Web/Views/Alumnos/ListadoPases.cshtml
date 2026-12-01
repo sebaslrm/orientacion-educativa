@@ -1,0 +1,41 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="h5">Pases de Salida</div>
+        <div>
+            <button class="btn btn-primary">Nuevo</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped" data-bind="with: listadoPases">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Tutor</th>
+                    <th>Parentesco</th>
+                    <th>Teléfono</th>
+                    <th>Motivo</th>
+                    <th>Comentarios</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody data-bind="visible: registros().length === 0">
+                <tr>
+                    <td colspan="8">No hay registros para mostrar</td>
+                </tr>
+            </tbody>
+            <tbody data-bind="foreach: registros">
+                <tr>
+                    <td data-bind="text: Fecha"></td>
+                    <td data-bind="text: Hora"></td>
+                    <td data-bind="text: NombreTutor"></td>
+                    <td data-bind="text: Parentesco"></td>
+                    <td data-bind="text: Telefono"></td>
+                    <td data-bind="text: Motivo"></td>
+                    <td data-bind="text: Comentarios"></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

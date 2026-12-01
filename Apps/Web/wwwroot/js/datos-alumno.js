@@ -19,9 +19,11 @@ function DatosAlumnoViewModel()
     this.grupo = ko.observable();
     this.generacion = ko.observable();
     this.fotografia = ko.observable();
+    this.listadoPases = new ListadoPases();
 
     this.init = () => {
         obtenerAlumno();
+        self.listadoPases.cargarPases();
     };
 
     archivo.addEventListener("change", self.cambiarFoto);
