@@ -34,4 +34,16 @@ function ListadoPases()
             self.registros(datosProcesados);
         }
     };
+
+    this.eliminar = async (registro) => {
+        if(confirm("¿Desea eliminar el pase de salida con fecha " + registro.Fecha + "?")){
+            const respuesta = await fetch("http://localhost:5000/pases-salida/" + registro.IdRegistro, {
+                method: "DELETE"
+            });
+
+            if(respuesta.ok){
+                self.cargarPases();
+            }
+        }
+    };
 }

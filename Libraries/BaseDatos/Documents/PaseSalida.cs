@@ -6,6 +6,7 @@ namespace BaseDatos.Documents
     public class PaseSalida
     {
         public ObjectId Id { get; set; }
+        public string IdRegistro { get { return this.Id.ToString(); } }
         public long NumControl { get; set; }
         public string Carrera { get; set; } = string.Empty;
         public int Semestre { get; set; }
